@@ -1,6 +1,6 @@
 {% layout 'checkoutLayout' %}
 
-{% if cart == empty %}
+{% unless cart.items.size > 0 %}
     <section class="flex items-center">
         <div class="card w-96 bg-base-100 shadow-sm mx-auto">
             <div class="card-body items-center text-center">
@@ -100,16 +100,16 @@
                             </span>
                         </label>
                     </div>
-                    {% if providers != empty %}
-                        {% if providers.size > 1 %}
+                    {% if form.providers != empty %}
+                        {% if form.providers.size > 1 %}
                             <div class="filter mb-2 transition delay-200">
                                 <input class="btn filter-reset aspect-auto transition delay-150" type="radio" name="gateway" aria-label="&#8592; Change payment method"/>
-                                {% for p in providers %}
+                                {% for p in form.providers %}
                                 <input class="btn transition delay-150" type="radio" name="gateway" value="{{p.gatewayId}}" aria-label="{{p.title}}" {% if p.gatewayId == cart.gatewayId%}checked hidden{% endif %}/>
                                 {% endfor %}
                             </div>
                         {% else %}
-                            {% assign p = providers | first %}
+                            {% assign p = form.providers | first %}
                             <input class="btn w-full mb-2" type="hidden" name="gateway" value="{{p.gatewayId}}"/>
                         {% endif %}
                     {% endif %}
@@ -164,4 +164,4 @@
     </div>
 </section>
 {% component 'acheckout' %}
-{% endif %}
+{% endunless %}
