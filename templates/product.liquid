@@ -91,21 +91,21 @@
                     {% endfor %}
                 </select>
                 {% else %}
+                <div class="flex">
                 <input type="hidden" name="variant" value="{{product.variant.id}}">
                 {% endif %}
                 
                <button name="submit" {% if settings.mainNavDrawer %}@click="sessionStorage.setItem('cart_drawer_target', 'open')"{% endif %} class="btn btn-accent ml-2"
-               {% unless product.variant.available %}
-               btn-disabled
-               {% endunless %}
-               {% unless product.variant.available %}disabled{% endunless %}
-               >
+                    {% unless product.variant.available %} btn-disabled {% endunless %}
+                    {% unless product.variant.available %}disabled{% endunless %}
+                >
                {% if product.variant.available %}
                {{ 'Add to cart' | t }}
                {% else %}
                {{ 'Out of stock' | t }}
                {% endif %}
                </button>
+               </div>
                 {% if settings.ppInfoEnabled %}
                   <div class="bg-base-200 p-2 text-sm mt-2 rounded">{{ settings.ppInfoTxt }}</div>
                 {% endif %}
