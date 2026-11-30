@@ -34,6 +34,10 @@
       "header_otf_height": "[50vh]",
       "header_otf_section": true,
       "header_otf_text": "eCommerce theme for Cradle CMS",
+      "homepage_page": {
+        "id": "",
+        "page": "Select page"
+      },
       "legalPrivacy": {
         "id": "",
         "page": "Select privacy policy page"
