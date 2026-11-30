@@ -3,13 +3,13 @@
         <h4 class="mb-2 text-lg">{{ 'Related topics' | t }}</h4>
         <div class="flex gap-2 flex-wrap">
      	    {% for tag in blog.articleTags  %}
-                <a class="badge badge-accent badge-soft" href="{{ blogs[article.blog] | url}}?tags={{ tag }}">{{ tag }}</a>
+                <a class="badge badge-accent" href="{{ blogs[article.blog] | url}}?tags={{ tag }}">{{ tag }}</a>
             {% endfor %}
         </div>        
     {% endif %}
     <h4 class="mt-8 mb-4 text-lg">{{ 'Recent Articles' | t }}</h4>
     {% assign current_article_id = article.id %}
-    {% for article in blog.articles limit:6 %}
+    {% for article in blogs[blog.id].articles limit:6 %}
         <p class="mb-4 flex flex-col">
             <time class="text-xs" pubdate datetime="{{ article.publishAt | date }}">{{ article.publishAt | date }}</time>  
             {% if current_article_id == article.id %}
