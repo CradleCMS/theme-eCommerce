@@ -40,11 +40,11 @@
         <footer>
             <dl class="tax">
                 <dt>{{'VAT' | t:'cart'}}</dt>
-                <dd><var class="money" x-text="money(cart, cart.amount.vat)"></var></dd>
+                <dd><var class="money" x-text="money(cart, cart.itemsAmount.vat)"></var></dd>
             </dl>
             <dl class="total">
                 <dt>{{'Total' | t:'cart'}}</dt>
-                <dd><var class="money" x-text="money(cart, cart.amount.total)"></var></dd>
+                <dd><var class="money" x-text="money(cart, cart.itemsAmount.total)"></var></dd>
             </dl>
             <button :class="button" @click="document.location = url">{{'Go to Checkout' | t:'cart'}}</button>
         </footer>
