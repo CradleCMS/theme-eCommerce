@@ -6,7 +6,7 @@
     {% if form.shipping %}
     <div class="flex flex-row mb-2">
         <p>{{ 'Shipping' | t:'checkout' }} <span class="text-sm">({{ form.shipping.carrierName }})</span></p>
-        <div class="ml-auto">{{ cart.selectedShipping.cost.total | money }}</div>
+        <div class="ml-auto">{{ cart.shipping.cost.total | money }}</div>
     </div>
     {% endif %}
     {% if form.discounts != empty %}
